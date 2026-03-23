@@ -1,1 +1,534 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cœur Bleu Voile Marseille</title>
+<style>
+  :root{--blue:#0077b6;--bl:#90e0ef;--dark:#023e8a;--white:#f0f9ff;--sand:#fdf6ec;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Segoe UI',sans-serif;color:#1a1a2e;background:#fff;}
+
+nav{position:fixed;top:0;width:100%;z-index:200;background:rgba(2,62,138,0.95);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:space-between;padding:.8rem 2rem;}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;}
+.logo svg{width:38px;height:38px;}
+.logo-text{color:#fff;font-size:1.1rem;font-weight:700;}
+.logo-text span{color:var(–bl);}
+nav ul{list-style:none;display:flex;gap:1.5rem;}
+nav ul a{color:#fff;text-decoration:none;font-size:.95rem;transition:color .2s;}
+nav ul a:hover{color:var(–bl);}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:6rem 1.5rem 3rem;position:relative;overflow:hidden;}
+.hero-slides{position:absolute;inset:0;z-index:0;}
+.hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.4s ease;}
+.hero-slide.active{opacity:1;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(160deg,rgba(2,62,138,0.65),rgba(0,119,182,0.45),rgba(0,180,216,0.35));}
+.hero::after{content:’’;position:absolute;bottom:0;left:0;right:0;height:100px;background:url(“data:image/svg+xml,%3Csvg xmlns=‘http://www.w3.org/2000/svg’ viewBox=‘0 0 1440 100’%3E%3Cpath fill=‘white’ d=‘M0,50L48,56C96,62,192,74,288,74C384,74,480,62,576,56C672,50,768,50,864,56C960,62,1056,74,1152,74C1248,74,1344,62,1392,56L1440,50L1440,100L0,100Z’/%3E%3C/svg%3E”) no-repeat bottom;background-size:cover;z-index:1;}
+.hero-content{position:relative;z-index:2;}
+.hero h1{color:#fff;font-size:clamp(2rem,5vw,3.2rem);font-weight:800;line-height:1.15;margin-bottom:.8rem;}
+.hero h1 span{color:var(–bl);}
+.hero p{color:rgba(255,255,255,.9);font-size:1.1rem;max-width:540px;margin:0 auto 2rem;}
+.hero-logo-big{margin-bottom:1.2rem;}
+.hero-logo-big svg{width:80px;height:80px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.3));}
+
+.btn{display:inline-block;padding:.85rem 2.2rem;border-radius:50px;font-weight:700;font-size:1rem;text-decoration:none;transition:all .25s;cursor:pointer;border:none;}
+.btn-primary{background:#fff;color:var(–dark);font-size:1.25rem;padding:1.1rem 3rem;}
+.btn-primary:hover{background:var(–bl);transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.15);}
+
+/* SECTIONS */
+section{padding:5rem 1.5rem;}
+.container{max-width:1100px;margin:0 auto;}
+.section-title{text-align:center;margin-bottom:3rem;}
+.section-title h2{font-size:clamp(1.6rem,3vw,2.4rem);color:var(–dark);margin-bottom:.5rem;}
+.section-title p{color:#555;}
+.divider{width:60px;height:4px;background:var(–blue);border-radius:2px;margin:.8rem auto 0;}
+
+/* BALADES */
+#balades{background:var(–white);}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.8rem;}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,119,182,.12);transition:transform .25s,box-shadow .25s;}
+.card:hover{transform:translateY(-5px);box-shadow:0 10px 30px rgba(0,119,182,.2);}
+.card-img{height:200px;background-size:cover;background-position:center;transition:transform .4s;}
+.card:hover .card-img{transform:scale(1.05);}
+.card-body{padding:1.4rem;}
+.card-body h3{color:var(–dark);font-size:1.15rem;margin-bottom:.5rem;}
+.card-body p{color:#555;font-size:.92rem;line-height:1.6;margin-bottom:1rem;}
+.tag{display:inline-block;background:var(–bl);color:var(–dark);padding:.2rem .7rem;border-radius:20px;font-size:.8rem;font-weight:600;margin-right:.3rem;}
+
+/* INFOS */
+#infos{background:#fff;}
+.infos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;}
+.info-item{text-align:center;padding:2rem 1.2rem;background:var(–white);border-radius:14px;box-shadow:0 2px 12px rgba(0,119,182,.1);}
+.info-icon{font-size:2.5rem;margin-bottom:.8rem;}
+.info-item h3{color:var(–dark);font-size:1rem;margin-bottom:.4rem;}
+.info-item p{color:#555;font-size:.9rem;}
+
+/* RESERVATION */
+#reservation{background:var(–sand);}
+.resa-wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;}
+
+.cal-container{background:#fff;border-radius:16px;padding:1.5rem;box-shadow:0 4px 20px rgba(0,119,182,.12);}
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;}
+.cal-header h3{color:var(–dark);font-size:1.1rem;}
+.cal-nav{background:var(–dark);color:#fff;border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem;}
+.cal-nav:hover{background:var(–blue);}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+.cal-day-name{text-align:center;font-size:.75rem;font-weight:700;color:#888;padding:.3rem 0;}
+.cal-day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .15s;border:2px solid transparent;}
+.cal-day.empty,.cal-day.past{color:#ccc;cursor:default;}
+.cal-day.full{background:#ffe0e0;color:#c0392b;cursor:not-allowed;}
+.cal-day.available{background:var(–white);color:var(–dark);}
+.cal-day.available:hover{background:#d0f0ff;border-color:var(–blue);}
+.cal-day.selected{background:var(–dark);color:#fff;}
+.cal-day.partial{background:#fff9e0;color:#b7770d;}
+.cal-legend{display:flex;gap:1rem;margin-top:1rem;flex-wrap:wrap;}
+.cal-legend span{display:flex;align-items:center;gap:.35rem;font-size:.78rem;color:#555;}
+.leg-dot{width:12px;height:12px;border-radius:3px;}
+.places-info{margin-top:1rem;padding:1rem;background:var(–white);border-radius:10px;font-size:.9rem;color:var(–dark);min-height:48px;}
+
+form{background:#fff;border-radius:16px;padding:2rem;box-shadow:0 4px 20px rgba(0,119,182,.12);}
+.form-group{margin-bottom:1.2rem;}
+label{display:block;font-size:.88rem;font-weight:600;color:var(–dark);margin-bottom:.35rem;}
+input,select,textarea{width:100%;padding:.7rem 1rem;border:1.5px solid #cce0f0;border-radius:8px;font-size:.95rem;font-family:inherit;background:#fafcff;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(–blue);}
+textarea{resize:vertical;min-height:90px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.submit-btn{width:100%;padding:1rem;border:none;border-radius:50px;background:linear-gradient(90deg,var(–dark),var(–blue));color:#fff;font-size:1.05rem;font-weight:700;cursor:pointer;transition:transform .2s;}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,119,182,.35);}
+.success-msg{display:none;text-align:center;padding:2rem;}
+.success-msg .check{font-size:3rem;}
+.success-msg h3{color:var(–dark);margin:.5rem 0;}
+
+/* JEROME */
+#jerome{background:var(–white);}
+.jerome-wrap{display:grid;grid-template-columns:220px 1fr;gap:3rem;align-items:center;}
+.jerome-avatar{width:200px;height:200px;border-radius:50%;background:linear-gradient(135deg,#00b4d8,#023e8a);display:flex;align-items:center;justify-content:center;font-size:4rem;box-shadow:0 6px 30px rgba(0,119,182,.3);border:4px solid var(–blue);}
+.jerome-wrap h3{color:var(–dark);font-size:1.5rem;margin-bottom:.5rem;}
+.jerome-wrap p{color:#555;line-height:1.7;margin-bottom:1rem;}
+.badge{display:inline-block;background:var(–blue);color:#fff;padding:.3rem .9rem;border-radius:20px;font-size:.82rem;margin:.2rem;}
+
+/* CONTACT */
+#contact{background:#fff;}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin-bottom:2rem;}
+.contact-card{text-align:center;padding:1.8rem;border-radius:14px;background:var(–white);}
+.contact-card .icon{font-size:2rem;margin-bottom:.6rem;}
+.contact-card h4{color:var(–dark);margin-bottom:.3rem;}
+.contact-card a{color:var(–blue);text-decoration:none;}
+.contact-form-wrap{max-width:600px;margin:0 auto;}
+
+footer{background:var(–dark);color:rgba(255,255,255,.8);text-align:center;padding:2rem 1rem;font-size:.88rem;}
+footer strong{color:#fff;}
+
+@media(max-width:760px){
+.resa-wrap,.jerome-wrap,.form-row{grid-template-columns:1fr!important;}
+nav ul{display:none;}
+}
+</style>
+
+</head>
+<body>
+
+<!-- NAV -->
+
+<nav>
+  <a href="#" class="logo">
+    <svg viewBox="0 0 38 38" fill="none"><circle cx="19" cy="19" r="19" fill="white" fill-opacity=".15"/><path d="M19 27s-9-6.2-9-12a5 5 0 0110 0 5 5 0 0110 0c0 5.8-9 12-9 12z" fill="#90e0ef"/><path d="M10 18 Q14 10 19 16 Q24 10 28 18" stroke="white" stroke-width="1.5" fill="none" stroke-dasharray="2 2"/></svg>
+    <span class="logo-text">Cœur <span>Bleu</span> Voile Marseille</span>
+  </a>
+  <ul>
+    <li><a href="#balades">Nos balades</a></li>
+    <li><a href="#infos">Infos pratiques</a></li>
+    <li><a href="#jerome">Jérôme</a></li>
+    <li><a href="#reservation">Réserver</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="hero-slides">
+    <div class="hero-slide active" id="s0"></div>
+    <div class="hero-slide" id="s1"></div>
+    <div class="hero-slide" id="s2"></div>
+    <div class="hero-slide" id="s3"></div>
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-logo-big">
+      <svg viewBox="0 0 90 90" fill="none"><circle cx="45" cy="45" r="45" fill="white" fill-opacity=".1"/><path d="M45 65s-22-14.5-22-28a12 12 0 0124 0 12 12 0 0124 0c0 13.5-22 28-22 28z" fill="#90e0ef"/><path d="M22 42 Q32 24 45 38 Q58 24 68 42" stroke="white" stroke-width="2" fill="none" stroke-dasharray="4 3"/></svg>
+    </div>
+    <h1>Baladez-vous en voilier<br/>au cœur de <span>Marseille</span></h1>
+    <p>Partez à la découverte du Frioul et des Calanques avec Jérôme, votre moniteur de voile passionné. Sorties en petit groupe, en toute convivialité.</p>
+    <button class="btn btn-primary" onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'})">⛵ Réserver une balade</button>
+  </div>
+</section>
+
+<!-- BALADES -->
+
+<section id="balades">
+  <div class="container">
+    <div class="section-title">
+      <h2>Nos balades à la journée</h2>
+      <p>Des sorties inoubliables, limitées à 5 personnes pour un confort optimal</p>
+      <div class="divider"></div>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-img" id="card0"></div>
+        <div class="card-body">
+          <h3>Tour de l'île du Frioul</h3>
+          <p>Découvrez l'archipel du Frioul avec ses criques sauvages, ses eaux turquoise et le fort de Ratonneau. Une journée hors du temps à quelques encablures de Marseille.</p>
+          <span class="tag">🕐 Journée</span><span class="tag">👥 max 5 pers.</span><span class="tag">⚓ Frioul</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img" id="card1"></div>
+        <div class="card-body">
+          <h3>Les Calanques depuis la mer</h3>
+          <p>Admirez les falaises calcaires spectaculaires des calanques vues depuis la mer. Baignade dans des eaux cristallines et pique-nique à bord au programme.</p>
+          <span class="tag">🕐 Journée</span><span class="tag">👥 max 5 pers.</span><span class="tag">🌊 Calanques</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img" id="card2"></div>
+        <div class="card-body">
+          <h3>Frioul & Calanques combinés</h3>
+          <p>Le meilleur des deux mondes : cap sur le Frioul le matin, puis route vers les calanques l'après-midi. La grande balade de Jérôme.</p>
+          <span class="tag">🕐 Grande journée</span><span class="tag">👥 max 5 pers.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFOS -->
+
+<section id="infos">
+  <div class="container">
+    <div class="section-title"><h2>Infos pratiques</h2><p>Tout ce qu'il faut savoir avant de monter à bord</p><div class="divider"></div></div>
+    <div class="infos-grid">
+      <div class="info-item"><div class="info-icon">⚓</div><h3>Embarquement</h3><p>Musée du MuCEM<br/>À côté du Vieux-Port<br/>Marseille</p></div>
+      <div class="info-item"><div class="info-icon">⛵</div><h3>Le bateau</h3><p>Voilier de 12 pieds<br/>Confortable et sécurisé<br/>Équipé pour la journée</p></div>
+      <div class="info-item"><div class="info-icon">👥</div><h3>Groupe limité</h3><p>5 personnes maximum<br/>pour une expérience<br/>intime et conviviale</p></div>
+      <div class="info-item"><div class="info-icon">🌞</div><h3>Saison</h3><p>D'avril à octobre<br/>Selon météo et<br/>conditions de mer</p></div>
+      <div class="info-item"><div class="info-icon">🎒</div><h3>À apporter</h3><p>Crème solaire, chapeau<br/>Maillot de bain<br/>Pique-nique</p></div>
+      <div class="info-item"><div class="info-icon">🛡️</div><h3>Sécurité</h3><p>Jérôme, moniteur diplômé<br/>Gilets fournis<br/>VHF à bord</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+
+<section id="reservation">
+  <div class="container">
+    <div class="section-title"><h2>Réserver une balade</h2><p>Choisissez votre date et remplissez le formulaire</p><div class="divider"></div></div>
+    <div class="resa-wrap">
+      <div>
+        <div class="cal-container">
+          <div class="cal-header">
+            <button class="cal-nav" onclick="prevMonth()">‹</button>
+            <h3 id="cal-title"></h3>
+            <button class="cal-nav" onclick="nextMonth()">›</button>
+          </div>
+          <div class="cal-grid" id="cal-grid"></div>
+          <div class="cal-legend">
+            <span><div class="leg-dot" style="background:#e8f4fd;border:1.5px solid #0077b6;"></div>Disponible</span>
+            <span><div class="leg-dot" style="background:#fff9e0;"></div>Partiel</span>
+            <span><div class="leg-dot" style="background:#ffe0e0;"></div>Complet</span>
+          </div>
+          <div class="places-info" id="places-info">👆 Cliquez sur une date pour voir les places disponibles.</div>
+        </div>
+      </div>
+      <div>
+        <form id="resa-form">
+          <div class="form-row">
+            <div class="form-group"><label>Prénom *</label><input type="text" id="prenom" required placeholder="Votre prénom"></div>
+            <div class="form-group"><label>Nom *</label><input type="text" required placeholder="Votre nom"></div>
+          </div>
+          <div class="form-group"><label>Email *</label><input type="email" id="email" required placeholder="votre@email.com"></div>
+          <div class="form-group"><label>Téléphone</label><input type="tel" placeholder="06 00 00 00 00"></div>
+          <div class="form-group"><label>Type de balade *</label>
+            <select><option value="">-- Choisir --</option><option>Tour de l'île du Frioul</option><option>Les Calanques depuis la mer</option><option>Frioul & Calanques combinés</option></select>
+          </div>
+          <div class="form-group"><label>Date souhaitée *</label>
+            <input type="text" id="date-field" readonly placeholder="← Cliquez sur le calendrier" style="background:#f0f9ff;cursor:pointer;">
+          </div>
+          <div class="form-group"><label>Nombre de places *</label>
+            <select id="nb-places">
+              <option>1 personne</option><option>2 personnes</option><option>3 personnes</option><option>4 personnes</option><option>5 personnes</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Message</label><textarea placeholder="Une question ? Une demande particulière ?"></textarea></div>
+          <button type="submit" class="submit-btn">⛵ Envoyer ma demande de réservation</button>
+        </form>
+        <div class="success-msg" id="success-msg">
+          <div class="check">✅</div>
+          <h3>Demande envoyée !</h3>
+          <p>Merci <strong id="success-name"></strong> ! Jérôme vous répondra dans les 24h pour confirmer votre réservation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JEROME -->
+
+<section id="jerome">
+  <div class="container">
+    <div class="section-title"><h2>Votre moniteur</h2><div class="divider"></div></div>
+    <div class="jerome-wrap">
+      <div class="jerome-avatar">⛵</div>
+      <div>
+        <h3>Jérôme</h3>
+        <p>Passionné de voile depuis l'enfance, Jérôme navigue sur les eaux marseillaises depuis plus de 15 ans. Moniteur diplômé, il connaît chaque recoin du Frioul et des calanques. Son objectif : vous faire vivre une journée mémorable, en toute sécurité et bonne humeur.</p>
+        <p>Les sorties sont volontairement limitées à 5 personnes pour que chaque balade soit unique, conviviale et à votre rythme.</p>
+        <span class="badge">🎓 Moniteur diplômé</span>
+        <span class="badge">⚓ 15 ans d'expérience</span>
+        <span class="badge">🌊 Spécialiste Méditerranée</span>
+        <span class="badge">🛡️ Premiers secours</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+  <div class="container">
+    <div class="section-title"><h2>Nous contacter</h2><p>Une question ? Jérôme vous répond rapidement</p><div class="divider"></div></div>
+    <div class="contact-grid">
+      <div class="contact-card"><div class="icon">📍</div><h4>Embarquement</h4><p>Musée du MuCEM<br/>Vieux-Port, Marseille</p></div>
+      <div class="contact-card"><div class="icon">📞</div><h4>Téléphone</h4><p><a href="tel:+33600000000">06 00 00 00 00</a></p></div>
+      <div class="contact-card"><div class="icon">✉️</div><h4>Email</h4><p><a href="mailto:jerome@coeurbleuvoile.fr">jerome@coeurbleuvoile.fr</a></p></div>
+      <div class="contact-card"><div class="icon">📸</div><h4>Instagram</h4><p><a href="#">@coeurbleuvoile</a></p></div>
+    </div>
+    <div class="contact-form-wrap">
+      <form id="contact-form" style="background:var(--white);border-radius:16px;padding:2rem;box-shadow:0 4px 20px rgba(0,119,182,.12);">
+        <h3 style="color:var(--dark);margin-bottom:1.2rem;text-align:center;">Envoyer un message</h3>
+        <div class="form-row">
+          <div class="form-group"><label>Prénom</label><input type="text" placeholder="Votre prénom"></div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="votre@email.com"></div>
+        </div>
+        <div class="form-group"><label>Message</label><textarea placeholder="Votre message..."></textarea></div>
+        <button type="submit" class="submit-btn">💬 Envoyer</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>Cœur Bleu Voile Marseille</strong> — Balades en voilier au départ du MuCEM<br/>
+  <span style="font-size:.8rem;opacity:.7;">© 2025 Jérôme – Moniteur de voile à Marseille</span>
+</footer>
+
+<script>
+  // --- PHOTOS embarquées en SVG (toujours visibles, aucune URL externe) ---
+  function makeSVG(type) {
+    const svgs = {
+      vieux_port: `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'>
+        <defs>
+          <linearGradient id='sky' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#87CEEB'/><stop offset='100%' stop-color='#b8e4f7'/></linearGradient>
+          <linearGradient id='water' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#1a6ba0'/><stop offset='100%' stop-color='#0d3d6b'/></linearGradient>
+        </defs>
+        <rect width='800' height='500' fill='url(#sky)'/>
+        <rect x='0' y='300' width='800' height='200' fill='url(#water)'/>
+        <!-- Quai et bâtiments -->
+        <rect x='0' y='260' width='800' height='45' fill='#c8a96e'/>
+        <rect x='50' y='180' width='60' height='80' fill='#e8d5a3'/><rect x='55' y='185' width='12' height='15' fill='#87CEEB' opacity='.7'/><rect x='72' y='185' width='12' height='15' fill='#87CEEB' opacity='.7'/>
+        <rect x='130' y='160' width='80' height='100' fill='#f0e0b0'/><rect x='138' y='168' width='14' height='18' fill='#87CEEB' opacity='.7'/><rect x='160' y='168' width='14' height='18' fill='#87CEEB' opacity='.7'/>
+        <rect x='230' y='175' width='70' height='85' fill='#e5d098'/><rect x='238' y='182' width='12' height='16' fill='#87CEEB' opacity='.7'/>
+        <rect x='580' y='165' width='90' height='95' fill='#f2e4b5'/><rect x='590' y='174' width='15' height='20' fill='#87CEEB' opacity='.7'/>
+        <rect x='690' y='180' width='80' height='80' fill='#ead9a0'/>
+        <!-- Mâts voiliers -->
+        <line x1='200' y1='100' x2='200' y2='300' stroke='#8B6914' stroke-width='3'/>
+        <polygon points='200,120 230,240 200,240' fill='white' opacity='.9'/>
+        <polygon points='200,150 175,240 200,240' fill='#f0f0f0' opacity='.8'/>
+        <rect x='170' y='298' width='60' height='10' rx='5' fill='#8B4513'/>
+        <line x1='350' y1='80' x2='350' y2='300' stroke='#8B6914' stroke-width='3'/>
+        <polygon points='350,105 385,240 350,240' fill='white' opacity='.85'/>
+        <polygon points='350,140 320,240 350,240' fill='#f0f0f0' opacity='.75'/>
+        <rect x='318' y='298' width='65' height='10' rx='5' fill='#8B4513'/>
+        <line x1='470' y1='90' x2='470' y2='300' stroke='#8B6914' stroke-width='2.5'/>
+        <polygon points='470,115 498,240 470,240' fill='white' opacity='.8'/>
+        <line x1='560' y1='95' x2='560' y2='300' stroke='#6B5010' stroke-width='2'/>
+        <line x1='630' y1='88' x2='630' y2='300' stroke='#6B5010' stroke-width='2'/>
+        <!-- Reflets -->
+        <line x1='200' y1='308' x2='200' y2='380' stroke='white' stroke-width='1.5' opacity='.3'/>
+        <line x1='350' y1='308' x2='350' y2='400' stroke='white' stroke-width='1.5' opacity='.3'/>
+        <path d='M100 330 Q200 318 300 330 Q400 342 500 330 Q600 318 700 330' stroke='white' stroke-width='1' fill='none' opacity='.2'/>
+      </svg>`,
+      frioul: `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'>
+        <defs>
+          <linearGradient id='sk2' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#2980b9'/><stop offset='100%' stop-color='#85c1e9'/></linearGradient>
+          <linearGradient id='se2' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#1abc9c'/><stop offset='50%' stop-color='#0e86d4'/><stop offset='100%' stop-color='#023e8a'/></linearGradient>
+        </defs>
+        <rect width='800' height='500' fill='url(#sk2)'/>
+        <ellipse cx='150' cy='80' rx='100' ry='30' fill='white' opacity='.7'/>
+        <ellipse cx='600' cy='60' rx='130' ry='35' fill='white' opacity='.6'/>
+        <!-- Mer -->
+        <rect x='0' y='280' width='800' height='220' fill='url(#se2)'/>
+        <!-- Île rocheuse -->
+        <polygon points='0,420 50,320 120,290 200,310 280,280 360,300 420,280 480,300 520,290 560,320 600,340 650,310 700,330 750,360 800,380 800,500 0,500' fill='#c8b89a'/>
+        <polygon points='100,360 150,300 200,320 260,290 320,310 380,290 440,305 500,295 550,315 600,300 650,320 700,340 750,360' fill='#b5a080'/>
+        <!-- Végétation -->
+        <ellipse cx='150' cy='310' rx='30' ry='15' fill='#5d8a3c' opacity='.7'/>
+        <ellipse cx='300' cy='295' rx='25' ry='12' fill='#4a7a2f' opacity='.7'/>
+        <ellipse cx='480' cy='302' rx='28' ry='13' fill='#5d8a3c' opacity='.6'/>
+        <!-- Eau turquoise près de l'île -->
+        <path d='M0 360 Q200 330 400 345 Q600 360 800 345 L800 420 Q600 410 400 425 Q200 440 0 420Z' fill='#48cae4' opacity='.4'/>
+        <!-- Voiliers -->
+        <line x1='300' y1='200' x2='300' y2='290' stroke='white' stroke-width='2'/>
+        <polygon points='300,215 325,275 300,275' fill='white' opacity='.9'/>
+        <polygon points='300,230 280,275 300,275' fill='#f0f8ff' opacity='.8'/>
+        <rect x='285' y='288' width='30' height='6' rx='3' fill='#8B4513'/>
+        <line x1='550' y1='185' x2='550' y2='275' stroke='white' stroke-width='1.5'/>
+        <polygon points='550,200 570,262 550,262' fill='white' opacity='.8'/>
+        <rect x='537' y='273' width='26' height='5' rx='2' fill='#8B4513'/>
+      </svg>`,
+      coucher: `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'>
+        <defs>
+          <linearGradient id='sk3' x1='0' y1='0' x2='0' y2='1'>
+            <stop offset='0%' stop-color='#1a1a3e'/>
+            <stop offset='30%' stop-color='#8e2de2' stop-opacity='.7'/>
+            <stop offset='55%' stop-color='#e74c3c'/>
+            <stop offset='75%' stop-color='#e67e22'/>
+            <stop offset='100%' stop-color='#f39c12'/>
+          </linearGradient>
+          <linearGradient id='se3' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#2c3e7a'/><stop offset='100%' stop-color='#0d1b3e'/></linearGradient>
+          <radialGradient id='sun' cx='50%' cy='100%' r='50%'><stop offset='0%' stop-color='#f39c12' stop-opacity='.9'/><stop offset='100%' stop-color='#e74c3c' stop-opacity='0'/></radialGradient>
+        </defs>
+        <rect width='800' height='500' fill='url(#sk3)'/>
+        <rect x='0' y='200' width='800' height='10' fill='url(#sun)'/>
+        <!-- Lueur soleil -->
+        <ellipse cx='400' cy='300' rx='300' ry='80' fill='#f39c12' opacity='.15'/>
+        <!-- Mer -->
+        <rect x='0' y='295' width='800' height='205' fill='url(#se3)'/>
+        <!-- Reflet soleil -->
+        <path d='M320 300 Q400 285 480 300 Q440 340 400 370 Q360 340 320 300Z' fill='#f39c12' opacity='.35'/>
+        <!-- Îles silhouette -->
+        <ellipse cx='200' cy='300' rx='80' ry='20' fill='#1a1a2e'/>
+        <ellipse cx='580' cy='295' rx='65' ry='18' fill='#1a1a2e'/>
+        <!-- Voilier silhouette -->
+        <polygon points='400,140 395,295 405,295' fill='#0d0d1e'/>
+        <polygon points='400,158 432,275 400,275' fill='#1a1a2e'/>
+        <polygon points='400,185 373,275 400,275' fill='#0d0d1e'/>
+        <rect x='378' y='293' width='44' height='10' rx='5' fill='#0d0d1e'/>
+        <!-- Vagues -->
+        <path d='M0 310 Q100 298 200 310 Q300 322 400 310 Q500 298 600 310 Q700 322 800 310' stroke='#4a6fa5' stroke-width='1.5' fill='none' opacity='.4'/>
+        <path d='M0 330 Q120 318 240 330 Q360 342 480 330 Q600 318 800 330' stroke='#4a6fa5' stroke-width='1' fill='none' opacity='.3'/>
+        <!-- Lumières ville -->
+        <rect x='20' y='270' width='4' height='4' fill='#f39c12' opacity='.8'/>
+        <rect x='35' y='265' width='3' height='3' fill='#f1c40f' opacity='.7'/>
+        <rect x='50' y='272' width='4' height='4' fill='#f39c12' opacity='.6'/>
+        <rect x='700' y='268' width='4' height='4' fill='#f39c12' opacity='.8'/>
+        <rect x='720' y='263' width='3' height='3' fill='#f1c40f' opacity='.7'/>
+        <rect x='740' y='270' width='4' height='4' fill='#f39c12' opacity='.6'/>
+      </svg>`
+    };
+    return svgs[type] || svgs.vieux_port;
+  }
+
+  function svgBg(type) {
+    return `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(makeSVG(type))}")`;
+  }
+
+  // Hero slideshow
+  document.getElementById('s0').style.cssText = `background-image:${svgBg('vieux_port')};background-size:cover;background-position:center;`;
+  document.getElementById('s1').style.cssText = `background-image:${svgBg('frioul')};background-size:cover;background-position:center;`;
+  document.getElementById('s2').style.cssText = `background-image:${svgBg('coucher')};background-size:cover;background-position:center;`;
+  document.getElementById('s3').style.cssText = `background-image:${svgBg('frioul')};background-size:cover;background-position:center 60%;`;
+
+  // Cartes balades
+  document.getElementById('card0').style.cssText = `background-image:${svgBg('frioul')};background-size:cover;`;
+  document.getElementById('card1').style.cssText = `background-image:${svgBg('vieux_port')};background-size:cover;`;
+  document.getElementById('card2').style.cssText = `background-image:${svgBg('coucher')};background-size:cover;`;
+
+  // Slideshow
+  const slides = document.querySelectorAll('.hero-slide');
+  let cur = 0;
+  setInterval(() => {
+    slides[cur].classList.remove('active');
+    cur = (cur + 1) % slides.length;
+    slides[cur].classList.add('active');
+  }, 4500);
+
+  // --- CALENDRIER ---
+  const MOIS = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+  const JOURS = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+  const today = new Date();
+  let curCal = { y: today.getFullYear(), m: today.getMonth() };
+  let selectedDate = null;
+  const reservations = {};
+  const MAX = 5;
+
+  // Dates démo
+  const d = today.getDate(), m = today.getMonth(), y = today.getFullYear();
+  const k = (day) => `${y}-${String(m+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+  if(d+3<=31) reservations[k(d+3)]=5;
+  if(d+7<=31) reservations[k(d+7)]=3;
+  if(d+12<=31) reservations[k(d+12)]=5;
+
+  function dateKey(y,m,d){ return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`; }
+
+  function renderCalendar(){
+    const {y,m} = curCal;
+    document.getElementById('cal-title').textContent = `${MOIS[m]} ${y}`;
+    const grid = document.getElementById('cal-grid');
+    grid.innerHTML = '';
+    JOURS.forEach(j => { const el=document.createElement('div'); el.className='cal-day-name'; el.textContent=j; grid.appendChild(el); });
+    const first = new Date(y,m,1).getDay();
+    const offset = first===0 ? 6 : first-1;
+    const dims = new Date(y,m+1,0).getDate();
+    for(let i=0;i<offset;i++){ const el=document.createElement('div'); el.className='cal-day empty'; grid.appendChild(el); }
+    for(let day=1;day<=dims;day++){
+      const el=document.createElement('div'); el.className='cal-day'; el.textContent=day;
+      const dk=dateKey(y,m,day);
+      const isPast=new Date(y,m,day)<new Date(today.getFullYear(),today.getMonth(),today.getDate());
+      const taken=reservations[dk]||0;
+      if(isPast) el.classList.add('past');
+      else if(taken>=MAX) el.classList.add('full');
+      else if(taken>0){ el.classList.add('partial'); el.onclick=()=>selectDay(y,m,day,dk); }
+      else { el.classList.add('available'); el.onclick=()=>selectDay(y,m,day,dk); }
+      if(selectedDate===dk) el.classList.add('selected');
+      grid.appendChild(el);
+    }
+  }
+
+  function selectDay(y,m,d,dk){
+    selectedDate=dk;
+    const left=MAX-(reservations[dk]||0);
+    const ds=`${String(d).padStart(2,'0')}/${String(m+1).padStart(2,'0')}/${y}`;
+    document.getElementById('date-field').value=ds;
+    document.getElementById('places-info').innerHTML=`📅 <strong>${ds}</strong> — <strong style="color:#0077b6">${left} place(s) disponible(s)</strong> sur 5`;
+    const sel=document.getElementById('nb-places'); sel.innerHTML='';
+    for(let i=1;i<=left;i++){ const o=document.createElement('option'); o.value=i; o.textContent=i+' personne'+(i>1?'s':''); sel.appendChild(o); }
+    renderCalendar();
+  }
+
+  function prevMonth(){ curCal.m--; if(curCal.m<0){curCal.m=11;curCal.y--;} renderCalendar(); }
+  function nextMonth(){ curCal.m++; if(curCal.m>11){curCal.m=0;curCal.y++;} renderCalendar(); }
+  renderCalendar();
+
+  // --- FORMULAIRES ---
+  document.getElementById('resa-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!document.getElementById('date-field').value){ alert('Veuillez sélectionner une date.'); return; }
+    if(selectedDate) reservations[selectedDate]=(reservations[selectedDate]||0)+parseInt(document.getElementById('nb-places').value);
+    document.getElementById('success-name').textContent=document.getElementById('prenom').value;
+    this.style.display='none';
+    document.getElementById('success-msg').style.display='block';
+    renderCalendar();
+  });
+
+  document.getElementById('contact-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    this.innerHTML='<div style="text-align:center;padding:2rem"><div style="font-size:2.5rem">✅</div><h3 style="color:#023e8a;margin-top:.5rem">Message envoyé !</h3><p>Jérôme vous répondra rapidement.</p></div>';
+  });
+</script>
+
+</body>
+</html>
 
